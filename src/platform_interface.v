@@ -76,8 +76,8 @@ module platform_interface(
   // define local_rst logic: locked needs to be inverted and OR'd with 'rst'
   assign local_rst = ~locked | rst;
   // Output MUX (If pulse is active, output sine wave. Otherwise, output silence)
-  //assign db = pulse_flag ? nco_db_unsigned : 10'h200;       // switch 'nco_db_unsigned' back to 'nco_db' for two's complement and switch '10'h200' to '10'h000'
-  assign db = pulse_flag ? nco_db : 10'h000;
+  assign db = pulse_flag ? nco_db_unsigned : 10'h200;       // switch 'nco_db_unsigned' back to 'nco_db' for two's complement and switch '10'h200' to '10'h000'
+  //assign db = pulse_flag ? nco_db : 10'h000;
 
   // ========================================================
   // Run Enable Register & CDC Synchronizer

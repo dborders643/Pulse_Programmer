@@ -28,7 +28,7 @@ def amp2atw(ampl: float):
     return int(round(atw))
 
 def dur2etw(duration: float, clk_mhz: float = 150.0):
-    """Converts pulse duration input into a etw for gaussian envelope pulse shaping."""
+    """Converts pulse duration input (in ns) into a etw for gaussian envelope pulse shaping."""
     N = 29
     ns_per_cycle = 1000 / clk_mhz
     cycles = duration / ns_per_cycle

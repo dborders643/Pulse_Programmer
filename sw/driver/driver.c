@@ -77,6 +77,7 @@
 
     int fpga_load_bram(const uint32_t *data, size_t word_count) {
         if (!fpga_ptr) return -1;
+        fpga_ptr[REG_START_OFFSET] = 0;     // stop sequencer before loading
         for (size_t i=0; i<word_count; i++) {
             fpga_ptr[REG_DATA_OFFSET] = data[i];
         }
